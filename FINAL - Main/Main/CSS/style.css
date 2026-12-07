@@ -326,6 +326,7 @@ body {
     border: 1px solid transparent;
     color: var(--cream);
     text-decoration: none;
+    font-family: Georgia, 'Times New Roman', serif;
 }
 
 .chapter span {
