@@ -13,12 +13,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@100..900&display=swap" rel="stylesheet">
 </head>
 
-<body data-page="main">
+<body data-page="1">
     <div class="shell">
         <header class="topbar">
             <div class="brand">
                 The Adventurer's Guild
                 <small class="subtitle">Archive of Honor & Glory · Est. 1248</small>
+                <img class="guild-shield" src="../Assets/Shield_Logo.png" alt="">
             </div>
             <div class="menu-wrap">
                 <button class="top-menu" id="mobile-menu" type="button" aria-label="Open chapter navigation"
@@ -47,7 +48,7 @@
                 </section>
             </div>
             <div class="status">
-                <span><i class="pip"></i>Guild Online</span><span> Account: <b data-hero>Wanderer</b></span>
+                <span><i class="pip"></i>Guild Online</span><span> Account: <b data-hero>Clerk 071</b></span>
             </div>
         </header>
     </div>
@@ -55,10 +56,10 @@
     <div class="page-layout">
         <section class="stats-panel" aria-label="Character stats">
             <div class="stat-row">
-                <span>Name: </span><strong data-hero>Wanderer</strong>
+                <span>Name: </span><strong data-hero>Clerk 071</strong>
             </div>
             <div class="stat-row">
-                <span>Class: </span><strong data-role>Guardian</strong>
+                <span>Class: </span><strong data-role>Junior Clerk</strong>
             </div>
             <div class="stat-row">
                 <span>Gold: </span><strong data-gold>150</strong>
@@ -73,14 +74,53 @@
 
             <div class="hero-top">
                 <span>Chapter I</span>
-                <div class="eyebrow">
-                    A New Beginning
-                </div>
+                <div class="eyebrow">The Arrival</div>
             </div>
-        </main>
-    </div>
-    
 
+            <article class="story-content">
+                <h1>Your First Day</h1>
+                <p>The Kingdom of Aetheria is known for unexplored lands, ancient ruins, and creatures beyond its city walls. People come to the capital seeking wealth, glory, or a better life.</p>
+                <p>The Crown established the Adventurers' Guild to register members, distribute quests, and help protect those who undertake them. After months of unemployment, you have secured a stable job here, despite having no talent for swordsmanship or magic.</p>
+                <p>Inside the great oak doors, adventurers crowd the hall. Behind the reception counter, a middle-aged man examines a stack of documents.</p>
+                <p><q>Ah, the new employee. Right on time. I'm Edmund. I'll be supervising your work.</q> He takes a bronze badge from his desk. <q>You don't need to wield a sword or cast a spell. Your job is to manage the people who can.</q></p>
+
+                <section class="story-choice">
+                    <h2>Receive your badge</h2>
+                    <p>You accept the badge. It is heavier than you expected.</p>
+                    <button class="story-button" type="button" data-badge-choice>Receive badge</button>
+                    <div class="story-outcome" data-badge-outcome hidden>
+                        <p>Edmund leads you to a small desk beside a window. He reminds you that a signature can change the fate of thousands. The badge reads <strong>JUNIOR CLERK — NO. 071</strong>. Your first day has begun.</p>
+                    </div>
+                </section>
+
+                <div class="story-navigation">
+                    <button class="story-button primary" type="button" data-next="page-02.html" disabled>Continue to Chapter II</button>
+                </div>
+            </article>
+        </main>
+
+        <aside class="guild-panel" aria-label="Guild archive">
+            <section class="panel-block">
+                <h2 class="side-title">Guild Notices</h2>
+                <p data-guild-notice>New employees must receive a bronze badge before accessing Guild records.</p>
+            </section>
+            <section class="panel-block">
+                <h2 class="side-title">Chapter Index</h2>
+                <nav class="side-nav chapter-index" aria-label="Chapter index">
+                    <a class="chapter" data-chapter="1" href="index.html"><span>I</span>The Arrival<small class="chapter-state" data-chapter-status="1">Current</small></a>
+                    <a class="chapter" data-chapter="2" href="page-02.html"><span>II</span>The Contractual Obligation<small class="chapter-state" data-chapter-status="2">Locked</small></a>
+                    <a class="chapter" data-chapter="3" href="page-03.html"><span>III</span>The Price of Adventure<small class="chapter-state" data-chapter-status="3">Locked</small></a>
+                    <a class="chapter" data-chapter="4" href="page-04.html"><span>IV</span>The Guild's Record<small class="chapter-state" data-chapter-status="4">Locked</small></a>
+                </nav>
+            </section>
+            <section class="panel-block registry-status">
+                <h2 class="side-title">Registry Status</h2>
+                <p>Current record: <strong data-record-status>Awaiting badge</strong></p>
+                <p>Applications reviewed: <strong data-reviewed-count>0 / 3</strong></p>
+                <p>Adventurers approved: <strong data-approved-count>0 / 3</strong></p>
+            </section>
+        </aside>
+    </div>
 
     <footer>
         <div>

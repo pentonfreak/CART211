@@ -27,11 +27,11 @@ body {
 }
 
 .status {
-    font-family: 'Grenze Gotisch', sans-serif;
+    font-family: 'Grenze Gotisch', Georgia, serif;
 }
 
 .stat-row {
-    font-family: 'Grenze Gotisch', sans-serif;
+    font-family: 'Grenze Gotisch', Georgia, serif;
 }
 
 .hero-frame {
@@ -39,6 +39,172 @@ body {
     width: min(849px, calc(100% - 32px));
     margin: 32px auto;
     aspect-ratio: 849 / 553;
+}
+
+.guild-shield {
+    display: block;
+    width: clamp(28px, 3.4vw, 42px);
+    height: auto;
+    object-fit: contain;
+    margin: 5px auto 0;
+}
+
+.story-content {
+    position: absolute;
+    z-index: 3;
+    top: 15%;
+    right: 8%;
+    bottom: 7%;
+    left: 8%;
+    overflow: auto;
+    padding: clamp(8px, 1.5vw, 16px);
+    color: var(--cream);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(0.68rem, 1.15vw, 0.95rem);
+    line-height: 1.45;
+    overscroll-behavior: contain;
+    scrollbar-color: currentColor transparent;
+    scrollbar-width: thin;
+}
+
+.story-content::-webkit-scrollbar {
+    width: 14px;
+}
+
+.story-content::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.story-content::-webkit-scrollbar-track {
+    border: 1px solid currentColor;
+    background: transparent;
+}
+
+.story-content::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    background: currentColor;
+    background-clip: content-box;
+}
+
+.story-content h1,
+.story-content h2 {
+    color: var(--cream);
+    font-family: 'Grenze Gotisch', Georgia, serif;
+    line-height: 1.15;
+}
+
+.story-content h1 {
+    margin: 0 0 0.55em;
+    font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+}
+
+.story-content h2 {
+    margin: 0 0 0.4em;
+    font-size: clamp(1rem, 1.7vw, 1.35rem);
+}
+
+.story-content p {
+    margin: 0 0 0.7em;
+}
+
+.story-content blockquote {
+    margin: 0.75em 0;
+    padding: 0.4em 0.8em;
+    border-left: 3px solid currentColor;
+    font-style: italic;
+}
+
+.story-choice,
+.applicant,
+.quest-file {
+    margin: 0.9em 0;
+    padding: clamp(8px, 1.2vw, 12px);
+    border: 1px solid currentColor;
+}
+
+.applicant-facts,
+.applicant-status {
+    color: var(--dim);
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.story-choices {
+    display: grid;
+    gap: 7px;
+    margin-block: 0.6em;
+}
+
+.story-button {
+    display: block;
+    width: 100%;
+    padding: 0.55em 0.75em;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--cream);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.story-button strong,
+.story-button span {
+    display: block;
+}
+
+.story-button:hover:not(:disabled),
+.story-button:focus-visible {
+    border-color: var(--gold);
+    background: rgb(213 186 120 / 10%);
+}
+
+.story-button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.story-button:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.story-button.selected,
+.story-button.primary {
+    border-color: var(--gold);
+    background: rgb(213 186 120 / 18%);
+    color: var(--cream);
+}
+
+.story-button.secondary {
+    border-style: dashed;
+}
+
+.story-outcome,
+.inspection {
+    margin-top: 0.75em;
+    padding: 0.65em 0.8em;
+    border: 1px solid currentColor;
+    border-left-width: 3px;
+}
+
+.story-outcome[hidden],
+.inspection[hidden],
+[data-no-eligible][hidden] {
+    display: none;
+}
+
+.story-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 1em;
+}
+
+.story-navigation .story-button {
+    width: auto;
 }
 
 .main-frame {
@@ -61,7 +227,7 @@ body {
     align-items: center;
     justify-content: center;
     text-align: center;
-    font-family: 'Grenze Gotisch', sans-serif;
+    font-family: 'Grenze Gotisch', Georgia, serif;
     font-weight: 600;
     letter-spacing: 0.08em;
     line-height: 1.1;
@@ -74,11 +240,11 @@ body {
 }
 
 .eyebrow {
-    font-family: 'Grenze Gotisch', sans-serif;
+    font-family: 'Grenze Gotisch', Georgia, serif;
 }
 
 .brand {
-    font-family: 'Grenze Gotisch', sans-serif;
+    font-family: 'Grenze Gotisch', Georgia, serif;
     font-weight: 500;
     font-size: 2rem;
     color: inherit;
@@ -88,7 +254,7 @@ body {
 
 .subtitle {
     display: block;
-    font-family: 'Grenze Gotisch', sans-serif;
+    font-family: 'Grenze Gotisch', Georgia, serif;
     font-weight: 400;
     font-size: 1rem;
     color: inherit;
@@ -144,7 +310,7 @@ body {
 .side-title {
     margin: 0 0 12px;
     color: var(--gold);
-    font-family: 'Grenze Gotisch', sans-serif;
+    font-family: 'Grenze Gotisch', Georgia, serif;
 }
 
 .side-nav {
@@ -164,7 +330,7 @@ body {
 
 .chapter span {
     color: var(--gold);
-    font-family: 'Grenze Gotisch', sans-serif;
+    font-family: 'Grenze Gotisch', Georgia, serif;
 }
 
 .chapter:hover,
@@ -172,6 +338,15 @@ body {
     border-color: var(--line);
     background: rgb(213 186 120 / 10%);
     outline: none;
+}
+
+.chapter[aria-disabled="true"] {
+    opacity: 0.55;
+}
+
+.chapter[aria-current="page"] {
+    border-color: var(--gold);
+    background: rgb(213 186 120 / 10%);
 }
 
 footer {
@@ -232,6 +407,63 @@ img {
     gap: 8px;
     width: 100%;
     margin-block: clamp(20px, 4vw, 40px);
+    padding: 14px;
+    border: 1px solid var(--line);
+}
+
+.guild-panel {
+    grid-column: 3;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+    margin-block: clamp(20px, 4vw, 40px);
+    padding: 14px;
+    border: 1px solid var(--line);
+    color: var(--cream);
+}
+
+.panel-block + .panel-block {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgb(110 113 84 / 65%);
+}
+
+.panel-block .side-title {
+    margin: 0 0 10px;
+    color: var(--gold);
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+}
+
+.panel-block p {
+    margin: 0 0 8px;
+    color: var(--dim);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.panel-block p strong {
+    color: var(--cream);
+}
+
+.chapter-index .chapter {
+    flex-wrap: wrap;
+    padding: 7px 5px;
+    font-size: 0.9rem;
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.chapter-index .chapter-state {
+    margin-left: auto;
+    color: var(--dim);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.68rem;
+    white-space: nowrap;
+}
+
+.registry-status {
+    font-family: Georgia, 'Times New Roman', serif;
 }
 
 .stat-row {
@@ -345,6 +577,11 @@ footer {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         width: min(849px, 100%);
         margin-block: 16px 0;
+    }
+
+    .guild-panel {
+        width: min(849px, 100%);
+        margin-block: 0 20px;
     }
 
     .hero-frame {
