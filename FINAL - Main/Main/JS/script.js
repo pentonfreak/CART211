@@ -4,8 +4,22 @@ const PAGE_PATHS = {
     2: 'page-02.html',
     3: 'page-03.html',
     4: 'page-04.html',
+    5: 'page-05.html',
+    6: 'page-06.html',
+    7: 'page-07.html',
+    8: 'page-08.html',
+    9: 'page-09.html',
+    10: 'page-10.html',
 };
 const APPLICANTS = ['aldric', 'elara', 'raven'];
+const CHOICE_STATE_KEYS = {
+    merchant: 'merchant',
+    review: 'review',
+    oracle: 'oracle',
+    archive: 'archive',
+    promotion: 'promotion',
+    final: 'finalChoice',
+};
 const defaults = {
     hero: 'Clerk 071',
     role: 'Junior Clerk',
@@ -15,6 +29,13 @@ const defaults = {
     applicants: { aldric: '', elara: '', raven: '' },
     inspected: { aldric: false, elara: false, raven: false },
     quest: '',
+    merchant: '',
+    review: '',
+    oracle: '',
+    archive: '',
+    promotion: '',
+    finalChoice: '',
+    endingShown: false,
     signals: [],
 };
 
@@ -41,6 +62,13 @@ function loadState() {
                 savedInspections[name] === true,
             ])),
             quest: APPLICANTS.includes(saved.quest) ? saved.quest : '',
+            merchant: ['share', 'limit', 'refuse'].includes(saved.merchant) ? saved.merchant : '',
+            review: ['accept', 'question', 'inspect'].includes(saved.review) ? saved.review : '',
+            oracle: ['standard', 'personalized', 'exploit'].includes(saved.oracle) ? saved.oracle : '',
+            archive: ['close', 'read', 'copy'].includes(saved.archive) ? saved.archive : '',
+            promotion: ['accept', 'reform', 'refuse'].includes(saved.promotion) ? saved.promotion : '',
+            finalChoice: ['maintain', 'reform', 'expose'].includes(saved.finalChoice) ? saved.finalChoice : '',
+            endingShown: saved.endingShown === true,
             signals: Array.isArray(saved.signals)
                 ? saved.signals.filter((signal) => typeof signal === 'string')
                 : [],
@@ -89,11 +117,29 @@ function canAccessPage(page) {
     if (page === 4) {
         return allApplicantsReviewed();
     }
+    if (page === 5) {
+        return state.quest !== '';
+    }
+    if (page === 6) {
+        return state.merchant !== '';
+    }
+    if (page === 7) {
+        return state.review !== '';
+    }
+    if (page === 8) {
+        return state.oracle !== '';
+    }
+    if (page === 9) {
+        return state.archive !== '';
+    }
+    if (page === 10) {
+        return state.promotion !== '';
+    }
     return false;
 }
 
 function highestAvailablePage() {
-    for (let page = 4; page > 1; page -= 1) {
+    for (let page = 10; page > 1; page -= 1) {
         if (canAccessPage(page)) {
             return page;
         }
@@ -112,6 +158,29 @@ function textFor(selector, value) {
     document.querySelectorAll(selector).forEach((element) => {
         element.textContent = value;
     });
+}
+
+function showFinalOutcome() {
+    if (!document.querySelector('[data-ending-output]')) {
+        return;
+    }
+    let ending = 'forgotten';
+    if (state.finalChoice === 'maintain') {
+        ending = state.promotion === 'accept' ? 'architect' : 'predicted';
+    } else if (state.finalChoice === 'reform') {
+        ending = 'reformer';
+    } else if (state.finalChoice === 'expose') {
+        ending = state.archive === 'copy' ? 'whistleblower' : 'forgotten';
+    }
+    document.querySelectorAll('[data-ending]').forEach((element) => {
+        element.hidden = element.dataset.ending !== ending;
+    });
+    document.querySelector('[data-ending-output]').hidden = false;
+    document.querySelector('[data-epilogue]').hidden = false;
+    const nextButton = document.querySelector('[data-next]');
+    if (nextButton) {
+        nextButton.disabled = true;
+    }
 }
 
 function refresh() {
@@ -146,7 +215,19 @@ function refresh() {
                 ? state.contract !== ''
                 : page === 3
                     ? allApplicantsReviewed()
-                    : state.quest !== '';
+                    : page === 4
+                        ? state.quest !== ''
+                        : page === 5
+                            ? state.merchant !== ''
+                            : page === 6
+                                ? state.review !== ''
+                                : page === 7
+                                    ? state.oracle !== ''
+                                    : page === 8
+                                        ? state.archive !== ''
+                                        : page === 9
+                                            ? state.promotion !== ''
+                                            : state.finalChoice !== '';
         status.textContent = page === currentPage
             ? 'Current'
             : completed
@@ -163,10 +244,22 @@ function refresh() {
         recordStatus = state.contract === '' ? 'Awaiting signature' : 'Contract filed';
     } else if (currentPage === 3) {
         recordStatus = `${reviewedCount} of ${APPLICANTS.length} applications reviewed`;
-    } else if (state.quest !== '') {
+    } else if (currentPage === 4 && state.quest !== '') {
         recordStatus = `Quest assigned to ${state.quest[0].toUpperCase()}${state.quest.slice(1)}`;
-    } else if (approvedCount === 0) {
+    } else if (currentPage === 4 && approvedCount === 0) {
         recordStatus = 'No approved adventurers';
+    } else if (currentPage === 5) {
+        recordStatus = state.merchant === '' ? 'Merchant awaiting response' : 'Proposal recorded';
+    } else if (currentPage === 6) {
+        recordStatus = state.review === '' ? 'Review pending' : 'Review assessment filed';
+    } else if (currentPage === 7) {
+        recordStatus = state.oracle === '' ? 'Oracle awaiting orders' : 'Quest terms determined';
+    } else if (currentPage === 8) {
+        recordStatus = state.archive === '' ? 'Archive remains sealed' : 'Archive decision recorded';
+    } else if (currentPage === 9) {
+        recordStatus = state.promotion === '' ? 'Guildmaster awaiting answer' : "Guildmaster's offer resolved";
+    } else if (currentPage === 10) {
+        recordStatus = state.finalChoice === '' ? 'Final assessment awaiting decision' : 'Final decision filed';
     } else {
         recordStatus = `${approvedCount} eligible; assignment pending`;
     }
@@ -253,6 +346,44 @@ function refresh() {
                 `[data-quest-result="${state.quest}"]`,
             ).textContent.trim();
         }
+        const nextButton = document.querySelector('[data-next]');
+        if (nextButton) {
+            nextButton.disabled = state.quest === '';
+        }
+    }
+
+    const choiceGroups = document.querySelectorAll('[data-choice-group]');
+    choiceGroups.forEach((group) => {
+        const groupName = group.dataset.choiceGroup;
+        const stateKey = CHOICE_STATE_KEYS[groupName];
+        const selected = state[stateKey];
+
+        group.querySelectorAll('[data-choice]').forEach((button) => {
+            const isSelected = button.dataset.choice === selected;
+            button.disabled = selected !== '';
+            button.classList.toggle('selected', isSelected);
+        });
+
+        const outcome = group.querySelector('[data-choice-outcome]');
+        if (outcome) {
+            outcome.hidden = selected === '';
+            if (selected !== '') {
+                const result = group.querySelector(`[data-choice-result="${selected}"]`);
+                if (result) {
+                    outcome.querySelector('p').textContent = result.textContent.trim();
+                }
+            }
+        }
+    });
+
+    const next = document.querySelector('[data-next]');
+    if (next && choiceGroups.length > 0) {
+        const pageGroup = choiceGroups[0].dataset.choiceGroup;
+        next.disabled = state[CHOICE_STATE_KEYS[pageGroup]] === '';
+    }
+
+    if (currentPage === 10 && state.finalChoice !== '') {
+        showFinalOutcome();
     }
 }
 
@@ -354,6 +485,26 @@ document.querySelectorAll('[data-quest-assignment]').forEach((button) => {
         state.quest = name;
         recordSignal(`quest-assigned-${name}`);
         save();
+    });
+});
+
+document.querySelectorAll('[data-choice]').forEach((button) => {
+    button.addEventListener('click', () => {
+        const group = button.closest('[data-choice-group]');
+        if (!group) {
+            return;
+        }
+        const groupName = group.dataset.choiceGroup;
+        const stateKey = CHOICE_STATE_KEYS[groupName];
+        if (!stateKey || state[stateKey] !== '') {
+            return;
+        }
+        state[stateKey] = button.dataset.choice;
+        recordSignal(`${groupName}-${button.dataset.choice}`);
+        save();
+        if (groupName === 'final') {
+            showFinalOutcome();
+        }
     });
 });
 

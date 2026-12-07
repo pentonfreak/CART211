@@ -454,6 +454,14 @@ img {
     font-family: Georgia, 'Times New Roman', serif;
 }
 
+.chapter-index {
+    max-height: 260px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: var(--line) transparent;
+    scrollbar-width: thin;
+}
+
 .chapter-index .chapter-state {
     margin-left: auto;
     color: var(--dim);
